@@ -1,0 +1,49 @@
+{
+    "runtimePlatform":  {
+                            "operatingSystemFamily":  "LINUX",
+                            "cpuArchitecture":  "X86_64"
+                        },
+    "networkMode":  "awsvpc",
+    "cpu":  "256",
+    "memory":  "512",
+    "executionRoleArn":  "arn:aws:iam::020272287596:role/ecsTaskExecutionRole",
+    "taskRoleArn":  "arn:aws:iam::020272287596:role/CodeLens-ECSTask-Role",
+    "requiresCompatibilities":  [
+                                    "FARGATE"
+                                ],
+    "containerDefinitions":  [
+                                 {
+                                     "name":  "code-understanding",
+                                     "logConfiguration":  {
+                                                              "logDriver":  "awslogs",
+                                                              "options":  {
+                                                                              "awslogs-region":  "ap-south-1",
+                                                                              "awslogs-stream-prefix":  "ecs",
+                                                                              "awslogs-group":  "/ecs/codelens/code-understanding"
+                                                                          }
+                                                          },
+                                     "essential":  true,
+                                     "image":  "020272287596.dkr.ecr.ap-south-1.amazonaws.com/codelens-v2-code-understanding:latest",
+                                     "portMappings":  [
+                                                          {
+                                                              "containerPort":  8002,
+                                                              "protocol":  "tcp",
+                                                              "name":  "http",
+                                                              "appProtocol":  "http",
+                                                              "hostPort":  8002
+                                                          }
+                                                      ],
+                                     "healthCheck":  {
+                                                         "retries":  3,
+                                                         "command":  [
+                                                                         "CMD-SHELL",
+                                                                         "python -c \"import urllib.request; urllib.request.urlopen(\u0027http://127.0.0.1:8002/health\u0027, timeout=3)\" || exit 1"
+                                                                     ],
+                                                         "timeout":  5,
+                                                         "interval":  30,
+                                                         "startPeriod":  30
+                                                     }
+                                 }
+                             ],
+    "family":  "codelens-code-understanding"
+}

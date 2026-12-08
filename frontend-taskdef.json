@@ -1,0 +1,59 @@
+{
+    "runtimePlatform":  {
+                            "operatingSystemFamily":  "LINUX",
+                            "cpuArchitecture":  "X86_64"
+                        },
+    "networkMode":  "awsvpc",
+    "cpu":  "256",
+    "memory":  "512",
+    "executionRoleArn":  "arn:aws:iam::020272287596:role/ecsTaskExecutionRole",
+    "taskRoleArn":  "arn:aws:iam::020272287596:role/CodeLens-ECSTask-Role",
+    "requiresCompatibilities":  [
+                                    "FARGATE"
+                                ],
+    "containerDefinitions":  [
+                                 {
+                                     "name":  "frontend",
+                                     "logConfiguration":  {
+                                                              "logDriver":  "awslogs",
+                                                              "options":  {
+                                                                              "awslogs-region":  "ap-south-1",
+                                                                              "awslogs-stream-prefix":  "ecs",
+                                                                              "awslogs-group":  "/ecs/codelens/frontend"
+                                                                          }
+                                                          },
+                                     "environment":  [
+                                                         {
+                                                             "value":  "ap-south-1",
+                                                             "name":  "COGNITO_REGION"
+                                                         },
+                                                         {
+                                                             "value":  "http://localhost:8000",
+                                                             "name":  "API_ORIGIN"
+                                                         }
+                                                     ],
+                                     "essential":  true,
+                                     "image":  "020272287596.dkr.ecr.ap-south-1.amazonaws.com/codelens-v2-frontend:latest",
+                                     "portMappings":  [
+                                                          {
+                                                              "containerPort":  80,
+                                                              "protocol":  "tcp",
+                                                              "name":  "http",
+                                                              "appProtocol":  "http",
+                                                              "hostPort":  80
+                                                          }
+                                                      ],
+                                     "healthCheck":  {
+                                                         "retries":  3,
+                                                         "command":  [
+                                                                         "CMD-SHELL",
+                                                                         "wget -qO- http://127.0.0.1/healthz || exit 1"
+                                                                     ],
+                                                         "timeout":  5,
+                                                         "interval":  30,
+                                                         "startPeriod":  30
+                                                     }
+                                 }
+                             ],
+    "family":  "codelens-frontend"
+}

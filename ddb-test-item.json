@@ -1,0 +1,11 @@
+{
+    "created_at":  {
+                       "S":  "2026-12-01T10:08:38.8176605Z"
+                   },
+    "job_id":  {
+                   "S":  "permission-test-e66b3c48-2b12-46c9-a195-ddc5d541d076"
+               },
+    "test_record":  {
+                        "BOOL":  true
+                    }
+}

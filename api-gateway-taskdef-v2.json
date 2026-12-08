@@ -1,0 +1,119 @@
+{
+    "containerDefinitions":  [
+                                 {
+                                     "name":  "api-gateway",
+                                     "image":  "020272287596.dkr.ecr.ap-south-1.amazonaws.com/codelens-v2-api-gateway:latest",
+                                     "cpu":  0,
+                                     "portMappings":  [
+                                                          {
+                                                              "containerPort":  8000,
+                                                              "hostPort":  8000,
+                                                              "protocol":  "tcp",
+                                                              "name":  "http",
+                                                              "appProtocol":  "http"
+                                                          }
+                                                      ],
+                                     "essential":  true,
+                                     "environment":  [
+                                                         {
+                                                             "name":  "S3_BUCKET",
+                                                             "value":  "codelens-cloud-020272287596"
+                                                         },
+                                                         {
+                                                             "name":  "AWS_REGION",
+                                                             "value":  "ap-south-1"
+                                                         },
+                                                         {
+                                                             "name":  "INGESTION_URL",
+                                                             "value":  "http://ingestion:8001"
+                                                         },
+                                                         {
+                                                             "name":  "REPORT_SERVICE_URL",
+                                                             "value":  "http://report-service:8007"
+                                                         },
+                                                         {
+                                                             "name":  "AWS_DEFAULT_REGION",
+                                                             "value":  "ap-south-1"
+                                                         },
+                                                         {
+                                                             "name":  "CODE_UNDERSTANDING_URL",
+                                                             "value":  "http://code-understanding:8002"
+                                                         },
+                                                         {
+                                                             "name":  "COGNITO_USER_POOL_ID",
+                                                             "value":  "ap-south-1_PQH0W2oi1"
+                                                         },
+                                                         {
+                                                             "name":  "ANALYZER_URL",
+                                                             "value":  "http://analyzer:8003"
+                                                         },
+                                                         {
+                                                             "name":  "TEST_RUNNER_URL",
+                                                             "value":  "http://test-runner:8004"
+                                                         },
+                                                         {
+                                                             "name":  "COGNITO_REGION",
+                                                             "value":  "ap-south-1"
+                                                         },
+                                                         {
+                                                             "name":  "S3_UPLOAD_PREFIX",
+                                                             "value":  "uploads"
+                                                         },
+                                                         {
+                                                             "name":  "JOB_MANAGEMENT_URL",
+                                                             "value":  "http://job-management:8006"
+                                                         },
+                                                         {
+                                                             "name":  "AI_RECOMMENDATION_URL",
+                                                             "value":  "http://ai-recommendation:8005"
+                                                         }
+                                                     ],
+                                     "mountPoints":  [
+
+                                                     ],
+                                     "volumesFrom":  [
+
+                                                     ],
+                                     "logConfiguration":  {
+                                                              "logDriver":  "awslogs",
+                                                              "options":  {
+                                                                              "awslogs-group":  "/ecs/codelens/api-gateway",
+                                                                              "awslogs-region":  "ap-south-1",
+                                                                              "awslogs-stream-prefix":  "ecs"
+                                                                          }
+                                                          },
+                                     "healthCheck":  {
+                                                         "command":  [
+                                                                         "CMD-SHELL",
+                                                                         "python -c \"import urllib.request; urllib.request.urlopen(\u0027http://127.0.0.1:8000/health\u0027, timeout=3)\" || exit 1"
+                                                                     ],
+                                                         "interval":  30,
+                                                         "timeout":  5,
+                                                         "retries":  3,
+                                                         "startPeriod":  30
+                                                     },
+                                     "systemControls":  [
+
+                                                        ]
+                                 }
+                             ],
+    "family":  "codelens-api-gateway",
+    "taskRoleArn":  "arn:aws:iam::020272287596:role/CodeLens-ECSTask-Role",
+    "executionRoleArn":  "arn:aws:iam::020272287596:role/ecsTaskExecutionRole",
+    "networkMode":  "awsvpc",
+    "volumes":  [
+
+                ],
+    "placementConstraints":  [
+
+                             ],
+    "runtimePlatform":  {
+                            "cpuArchitecture":  "X86_64",
+                            "operatingSystemFamily":  "LINUX"
+                        },
+    "requiresCompatibilities":  [
+                                    "FARGATE"
+                                ],
+    "cpu":  "256",
+    "memory":  "512"
+}

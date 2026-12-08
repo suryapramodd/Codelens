@@ -1,0 +1,79 @@
+
+services:
+  api-gateway:
+    build: ./services/api-gateway
+    container_name: codelens-v2-api-gateway
+    ports: ["8000:8000"]
+    environment:
+      INGESTION_URL: http://ingestion:8001
+      CODE_UNDERSTANDING_URL: http://code-understanding:8002
+      ANALYZER_URL: http://analyzer:8003
+      TEST_RUNNER_URL: http://test-runner:8004
+      AI_RECOMMENDATION_URL: http://ai-recommendation:8005
+      JOB_MANAGEMENT_URL: http://job-management:8006
+      REPORT_SERVICE_URL: http://report-service:8007
+      AWS_REGION: ap-south-1
+      AWS_DEFAULT_REGION: ap-south-1
+      AWS_PROFILE: codelens
+      AWS_EC2_METADATA_DISABLED: "true"
+      S3_BUCKET: codelens-cloud-020272287596
+    volumes:
+      - "C:/Users/Surya Pramod/.aws/codelens-docker-credentials:/root/.aws/credentials:ro"
+    depends_on: [ingestion, code-understanding, analyzer, test-runner, ai-recommendation, job-management, report-service]
+
+  ingestion:
+    build: ./services/ingestion
+    container_name: codelens-v2-ingestion
+
+  code-understanding:
+    build: ./services/code-understanding
+    container_name: codelens-v2-code-understanding
+
+  analyzer:
+    build: ./services/analyzer
+    container_name: codelens-v2-analyzer
+
+  test-runner:
+    build: ./services/test-runner
+    container_name: codelens-v2-test-runner
+    environment:
+      CODELENS_ENABLE_UNSAFE_LOCAL_EXECUTION: "true"
+
+  ai-recommendation:
+    build: ./services/ai-recommendation
+    environment:
+      AWS_REGION: ap-south-1
+
+  job-management:
+    build: ./services/job-management
+    ports:
+      - "127.0.0.1:8006:8006"
+    environment:
+      AWS_REGION: ap-south-1
+      AWS_DEFAULT_REGION: ap-south-1
+      AWS_PROFILE: codelens
+      DYNAMODB_TABLE: codelens-jobs
+      AWS_EC2_METADATA_DISABLED: "true"
+    volumes:
+      - "C:/Users/Surya Pramod/.aws/codelens-docker-credentials:/root/.aws/credentials:ro"
+
+  report-service:
+    build: ./services/report-service
+    ports: ["8007:8007"]
+    volumes:
+      - report-data:/app/data/reports
+
+  frontend:
+    build: ./frontend
+    container_name: codelens-v2-frontend
+    ports: ["5173:5173"]
+    environment:
+      VITE_API_URL: http://localhost:8000
+      VITE_AUTH_MODE: ${VITE_AUTH_MODE:-demo}
+      VITE_COGNITO_REGION: ${VITE_COGNITO_REGION:-ap-south-1}
+      VITE_COGNITO_USER_POOL_ID: ${VITE_COGNITO_USER_POOL_ID:-}
+      VITE_COGNITO_USER_POOL_CLIENT_ID: ${VITE_COGNITO_USER_POOL_CLIENT_ID:-}
+    depends_on: [api-gateway]
+
+volumes:
+  report-data:

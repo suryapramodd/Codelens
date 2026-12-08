@@ -1,0 +1,12 @@
+[
+  {
+    "Field": "path-pattern",
+    "Values": [
+      "/health",
+      "/services",
+      "/projects/*",
+      "/jobs*",
+      "/reports/*"
+    ]
+  }
+]

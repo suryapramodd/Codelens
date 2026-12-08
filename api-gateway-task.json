@@ -1,0 +1,168 @@
+﻿{
+    "taskDefinitionArn": "arn:aws:ecs:ap-south-1:020272287596:task-definition/codelens-api-gateway:4",
+    "containerDefinitions": [
+        {
+            "name": "api-gateway",
+            "image": "020272287596.dkr.ecr.ap-south-1.amazonaws.com/codelens-v2-api-gateway:latest",
+            "cpu": 0,
+            "portMappings": [
+                {
+                    "containerPort": 8000,
+                    "hostPort": 8000,
+                    "protocol": "tcp",
+                    "name": "http",
+                    "appProtocol": "http"
+                }
+            ],
+            "essential": true,
+            "environment": [
+                {
+                    "name": "S3_BUCKET",
+                    "value": "codelens-cloud-020272287596"
+                },
+                {
+                    "name": "AWS_REGION",
+                    "value": "ap-south-1"
+                },
+                {
+                    "name": "INGESTION_URL",
+                    "value": "http://ingestion:8001"
+                },
+                {
+                    "name": "SQS_QUEUE_URL",
+                    "value": "https://sqs.ap-south-1.amazonaws.com/020272287596/codelens-analysis-queue"
+                },
+                {
+                    "name": "REPORT_SERVICE_URL",
+                    "value": "http://report-service:8007"
+                },
+                {
+                    "name": "AWS_DEFAULT_REGION",
+                    "value": "ap-south-1"
+                },
+                {
+                    "name": "CODE_UNDERSTANDING_URL",
+                    "value": "http://code-understanding:8002"
+                },
+                {
+                    "name": "COGNITO_USER_POOL_ID",
+                    "value": "ap-south-1_PQH0W2oi1"
+                },
+                {
+                    "name": "ANALYZER_URL",
+                    "value": "http://analyzer:8003"
+                },
+                {
+                    "name": "SNS_TOPIC_ARN",
+                    "value": "arn:aws:sns:ap-south-1:020272287596:codelens-job-notifications"
+                },
+                {
+                    "name": "TEST_RUNNER_URL",
+                    "value": "http://test-runner:8004"
+                },
+                {
+                    "name": "COGNITO_REGION",
+                    "value": "ap-south-1"
+                },
+                {
+                    "name": "S3_UPLOAD_PREFIX",
+                    "value": "uploads"
+                },
+                {
+                    "name": "JOB_MANAGEMENT_URL",
+                    "value": "http://job-management:8006"
+                },
+                {
+                    "name": "AI_RECOMMENDATION_URL",
+                    "value": "http://ai-recommendation:8005"
+                }
+            ],
+            "mountPoints": [],
+            "volumesFrom": [],
+            "secrets": [
+                {
+                    "name": "WORKER_SHARED_TOKEN",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:020272287596:parameter/codelens/worker/shared-token"
+                }
+            ],
+            "logConfiguration": {
+                "logDriver": "awslogs",
+                "options": {
+                    "awslogs-group": "/ecs/codelens/api-gateway",
+                    "awslogs-region": "ap-south-1",
+                    "awslogs-stream-prefix": "ecs"
+                }
+            },
+            "healthCheck": {
+                "command": [
+                    "CMD-SHELL",
+                    "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)\" || exit 1"
+                ],
+                "interval": 30,
+                "timeout": 5,
+                "retries": 3,
+                "startPeriod": 30
+            },
+            "systemControls": []
+        }
+    ],
+    "family": "codelens-api-gateway",
+    "taskRoleArn": "arn:aws:iam::020272287596:role/CodeLens-ECSTask-Role",
+    "executionRoleArn": "arn:aws:iam::020272287596:role/ecsTaskExecutionRole",
+    "networkMode": "awsvpc",
+    "revision": 4,
+    "volumes": [],
+    "status": "ACTIVE",
+    "requiresAttributes": [
+        {
+            "name": "com.amazonaws.ecs.capability.logging-driver.awslogs"
+        },
+        {
+            "name": "ecs.capability.execution-role-awslogs"
+        },
+        {
+            "name": "com.amazonaws.ecs.capability.ecr-auth"
+        },
+        {
+            "name": "com.amazonaws.ecs.capability.docker-remote-api.1.19"
+        },
+        {
+            "name": "com.amazonaws.ecs.capability.task-iam-role"
+        },
+        {
+            "name": "ecs.capability.container-health-check"
+        },
+        {
+            "name": "ecs.capability.execution-role-ecr-pull"
+        },
+        {
+            "name": "ecs.capability.secrets.ssm.environment-variables"
+        },
+        {
+            "name": "com.amazonaws.ecs.capability.docker-remote-api.1.18"
+        },
+        {
+            "name": "ecs.capability.task-eni"
+        },
+        {
+            "name": "com.amazonaws.ecs.capability.docker-remote-api.1.29"
+        }
+    ],
+    "placementConstraints": [],
+    "compatibilities": [
+        "EC2",
+        "FARGATE",
+        "MANAGED_INSTANCES"
+    ],
+    "runtimePlatform": {
+        "cpuArchitecture": "X86_64",
+        "operatingSystemFamily": "LINUX"
+    },
+    "requiresCompatibilities": [
+        "FARGATE"
+    ],
+    "cpu": "256",
+    "memory": "512",
+    "registeredAt": "2026-12-02T00:10:06.699000+05:30",
+    "registeredBy": "arn:aws:iam::020272287596:root"
+}

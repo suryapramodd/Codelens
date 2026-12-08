@@ -1,0 +1,75 @@
+{
+    "containerDefinitions":  [
+                                 {
+                                     "name":  "job-management",
+                                     "image":  "020272287596.dkr.ecr.ap-south-1.amazonaws.com/codelens-v2-job-management@sha256:10037287a756dc2d2c9353a9b1cf8c565008305824677d75aa228f968d543670",
+                                     "cpu":  0,
+                                     "portMappings":  [
+                                                          {
+                                                              "containerPort":  8006,
+                                                              "hostPort":  8006,
+                                                              "protocol":  "tcp",
+                                                              "name":  "http",
+                                                              "appProtocol":  "http"
+                                                          }
+                                                      ],
+                                     "essential":  true,
+                                     "environment":  [
+                                                         {
+                                                             "name":  "DYNAMODB_TABLE",
+                                                             "value":  "codelens-jobs"
+                                                         },
+                                                         {
+                                                             "name":  "AWS_REGION",
+                                                             "value":  "ap-south-1"
+                                                         }
+                                                     ],
+                                     "mountPoints":  [
+
+                                                     ],
+                                     "volumesFrom":  [
+
+                                                     ],
+                                     "logConfiguration":  {
+                                                              "logDriver":  "awslogs",
+                                                              "options":  {
+                                                                              "awslogs-group":  "/ecs/codelens/job-management",
+                                                                              "awslogs-region":  "ap-south-1",
+                                                                              "awslogs-stream-prefix":  "ecs"
+                                                                          }
+                                                          },
+                                     "healthCheck":  {
+                                                         "command":  [
+                                                                         "CMD-SHELL",
+                                                                         "python -c \"import urllib.request; urllib.request.urlopen(\u0027http://127.0.0.1:8006/health\u0027, timeout=3)\" || exit 1"
+                                                                     ],
+                                                         "interval":  30,
+                                                         "timeout":  5,
+                                                         "retries":  3,
+                                                         "startPeriod":  30
+                                                     },
+                                     "systemControls":  [
+
+                                                        ]
+                                 }
+                             ],
+    "family":  "codelens-job-management",
+    "taskRoleArn":  "arn:aws:iam::020272287596:role/CodeLens-ECSTask-Role",
+    "executionRoleArn":  "arn:aws:iam::020272287596:role/ecsTaskExecutionRole",
+    "networkMode":  "awsvpc",
+    "volumes":  [
+
+                ],
+    "placementConstraints":  [
+
+                             ],
+    "runtimePlatform":  {
+                            "cpuArchitecture":  "X86_64",
+                            "operatingSystemFamily":  "LINUX"
+                        },
+    "requiresCompatibilities":  [
+                                    "FARGATE"
+                                ],
+    "cpu":  "256",
+    "memory":  "512"
+}

@@ -1,0 +1,63 @@
+{
+    "runtimePlatform":  {
+                            "operatingSystemFamily":  "LINUX",
+                            "cpuArchitecture":  "X86_64"
+                        },
+    "networkMode":  "awsvpc",
+    "cpu":  "256",
+    "memory":  "512",
+    "executionRoleArn":  "arn:aws:iam::020272287596:role/ecsTaskExecutionRole",
+    "taskRoleArn":  "arn:aws:iam::020272287596:role/CodeLens-ECSTask-Role",
+    "requiresCompatibilities":  [
+                                    "FARGATE"
+                                ],
+    "containerDefinitions":  [
+                                 {
+                                     "name":  "report-service",
+                                     "logConfiguration":  {
+                                                              "logDriver":  "awslogs",
+                                                              "options":  {
+                                                                              "awslogs-region":  "ap-south-1",
+                                                                              "awslogs-stream-prefix":  "ecs",
+                                                                              "awslogs-group":  "/ecs/codelens/report-service"
+                                                                          }
+                                                          },
+                                     "environment":  [
+                                                         {
+                                                             "value":  "/app/data/reports",
+                                                             "name":  "REPORT_DIR"
+                                                         },
+                                                         {
+                                                             "value":  "ap-south-1",
+                                                             "name":  "AWS_REGION"
+                                                         },
+                                                         {
+                                                             "value":  "codelens-cloud-020272287596",
+                                                             "name":  "S3_BUCKET"
+                                                         }
+                                                     ],
+                                     "essential":  true,
+                                     "image":  "020272287596.dkr.ecr.ap-south-1.amazonaws.com/codelens-v2-report-service:latest",
+                                     "portMappings":  [
+                                                          {
+                                                              "containerPort":  8007,
+                                                              "protocol":  "tcp",
+                                                              "name":  "http",
+                                                              "appProtocol":  "http",
+                                                              "hostPort":  8007
+                                                          }
+                                                      ],
+                                     "healthCheck":  {
+                                                         "retries":  3,
+                                                         "command":  [
+                                                                         "CMD-SHELL",
+                                                                         "python -c \"import urllib.request; urllib.request.urlopen(\u0027http://127.0.0.1:8007/health\u0027, timeout=3)\" || exit 1"
+                                                                     ],
+                                                         "timeout":  5,
+                                                         "interval":  30,
+                                                         "startPeriod":  30
+                                                     }
+                                 }
+                             ],
+    "family":  "codelens-report-service"
+}

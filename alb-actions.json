@@ -1,0 +1,6 @@
+[
+  {
+    "Type": "forward",
+    "TargetGroupArn": "arn:aws:elasticloadbalancing:ap-south-1:020272287596:targetgroup/codelens-api-gateway-tg/cc670b87a1644242"
+  }
+]

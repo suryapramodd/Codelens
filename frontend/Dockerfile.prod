@@ -1,0 +1,21 @@
+FROM node:20-alpine AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm install --no-audit --no-fund
+COPY . .
+ARG VITE_API_URL
+ARG VITE_AUTH_MODE=cognito
+ARG VITE_COGNITO_REGION=ap-south-1
+ARG VITE_COGNITO_USER_POOL_ID
+ARG VITE_COGNITO_USER_POOL_CLIENT_ID
+ENV VITE_API_URL=$VITE_API_URL VITE_AUTH_MODE=$VITE_AUTH_MODE VITE_COGNITO_REGION=$VITE_COGNITO_REGION \
+    VITE_COGNITO_USER_POOL_ID=$VITE_COGNITO_USER_POOL_ID VITE_COGNITO_USER_POOL_CLIENT_ID=$VITE_COGNITO_USER_POOL_CLIENT_ID
+RUN npm run build
+
+FROM nginx:1.27-alpine
+# Runtime values used by the Content-Security-Policy in nginx/default.conf.template
+ENV API_ORIGIN=http://localhost:8000 COGNITO_REGION=ap-south-1
+COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
+COPY --from=build /app/dist /usr/share/nginx/html
+EXPOSE 80
+HEALTHCHECK CMD wget -qO- http://127.0.0.1/healthz || exit 1
