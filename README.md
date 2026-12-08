@@ -1,12 +1,14 @@
 # CodeLens — Intelligent Code Review Platform
 
-\<p align="center">
-&#x20; \<strong>Analyze. Understand. Improve.\</strong>
-\</p>
+### Analyze. Understand. Improve.
 
-\<p align="center">   A cloud-native, microservices-based platform for automated Python code analysis, security inspection, test evaluation, and intelligent code improvement recommendations. \</p>
+A cloud-native, microservices-based platform for automated Python code analysis, security inspection, test evaluation, and intelligent code improvement recommendations.
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python"/>   \<img src="[https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB](https://img.shields.io/badge/React-20232A?style=for-the-badge\&logo=react\&logoColor=61DAFB)" alt="React"/>   \<img src="[https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge\&logo=fastapi\&logoColor=white)" alt="FastAPI"/>   \<img src="[https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge\&logo=docker\&logoColor=white)" alt="Docker"/>   \<img src="[https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge\&logo=amazonaws\&logoColor=white)" alt="AWS"/> \</p>
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white)
 
 ---
 
@@ -16,7 +18,7 @@
 
 Traditional code reviews can be time-consuming and require developers to manually inspect code quality, identify security vulnerabilities, understand project structure, and validate test coverage.
 
-CodeLens brings these activities together in a unified platform using independently deployable microservices and cloud infrastructure.
+CodeLens brings these activities together in a unified platform using independently structured microservices and cloud infrastructure.
 
 Users can submit a Python project through a ZIP archive or a public GitHub repository and receive a consolidated analysis report containing code quality findings, security issues, code complexity insights, test results, and improvement recommendations.
 
@@ -25,15 +27,15 @@ The platform also generates a transparent **Project Health Score (0–100)** bas
 ## Key Features
 
 - **Project Ingestion:** Submit Python projects through ZIP uploads or public GitHub repository URLs.
-- **Code Understanding:** Analyze Python source files using Abstract Syntax Trees (AST) and extract modules, functions, classes, imports, and dependency relationships.
+- **Code Understanding:** Analyze Python source files using Abstract Syntax Trees (AST) to extract modules, functions, classes, imports, and dependency relationships.
 - **Static Code Analysis:** Identify code quality issues and potential vulnerabilities using Ruff, Bandit, Radon, and Pylint.
 - **Security Analysis:** Detect potentially unsafe coding patterns and security-related findings.
-- **Test Evaluation:** Discover and evaluate pytest tests, with test execution controls.
-- **AI-Powered Recommendations:** Generate explanations and improvement suggestions using Amazon Bedrock, with a local fallback mode.
+- **Test Evaluation:** Discover and evaluate pytest tests, including test execution results and coverage information.
+- **AI-Powered Recommendations:** Generate explanations and improvement suggestions using Amazon Bedrock.
 - **Project Health Score:** Calculate a severity-weighted score based on available analysis evidence.
 - **Report Generation:** Generate downloadable JSON and PDF analysis reports.
 - **Analysis Dashboard:** View analysis history, findings, test results, and project reports.
-- **Microservices Architecture:** Independently structured services packaged as Docker containers.
+- **Microservices Architecture:** Independently structured backend services packaged as Docker containers.
 
 ## System Architecture
 
@@ -65,23 +67,22 @@ flowchart TD
 
 ### Microservices
 
-| Service            | Port | Responsibility                                           |
-| ------------------ | ---: | -------------------------------------------------------- |
-| API Gateway        | 8000 | Coordinates requests and orchestrates analysis workflows |
-| Ingestion          | 8001 | Accepts and validates project source input               |
-| Code Understanding | 8002 | Extracts Python symbols and dependency relationships     |
-| Analyzer           | 8003 | Performs static code quality and security analysis       |
-| Test Runner        | 8004 | Discovers and evaluates pytest tests                     |
-| AI Recommendation  | 8005 | Generates explanations and improvement suggestions       |
-| Job Management     | 8006 | Tracks analysis jobs and their status                    |
-| Report Service     | 8007 | Generates JSON and PDF reports                           |
+| Service | Port | Responsibility |
+|---|---:|---|
+| API Gateway | 8000 | Coordinates requests and orchestrates analysis workflows |
+| Ingestion | 8001 | Validates and retrieves project source input |
+| Code Understanding | 8002 | Extracts Python symbols and dependency relationships |
+| Analyzer | 8003 | Performs static code quality and security analysis |
+| Test Runner | 8004 | Discovers and evaluates pytest tests |
+| AI Recommendation | 8005 | Generates explanations and improvement suggestions |
+| Job Management | 8006 | Tracks analysis jobs and their status |
+| Report Service | 8007 | Generates JSON and PDF reports |
 
-Each backend service has its own Dockerfile and can be built independently.
+The backend consists of eight independently structured services. The React frontend provides the user-facing interface.
 
 ## Technology Stack
 
 ### Frontend
-
 - React 18
 - Vite
 - JavaScript
@@ -89,15 +90,14 @@ Each backend service has its own Dockerfile and can be built independently.
 - Lucide React
 
 ### Backend
-
 - Python
 - FastAPI
 - Uvicorn
 - REST APIs
 - Pydantic
+- HTTPX
 
 ### Code Analysis
-
 - Python AST
 - Ruff
 - Bandit
@@ -107,7 +107,6 @@ Each backend service has its own Dockerfile and can be built independently.
 - Pytest-Cov
 
 ### Containerization and Orchestration
-
 - Docker
 - Docker Compose
 - Amazon ECS
@@ -117,25 +116,31 @@ Each backend service has its own Dockerfile and can be built independently.
 
 ### AWS Cloud Services
 
-- **Amazon ECS:** Container orchestration and microservices deployment.
-- **Amazon ECR:** Docker image storage and management.
-- **Application Load Balancer:** HTTP/HTTPS traffic routing to the application.
-- **Amazon S3:** Source archive and generated report storage.
-- **Amazon DynamoDB:** Job and project metadata persistence.
-- **Amazon Cognito:** User authentication.
-- **Amazon Bedrock:** AI-powered explanations and recommendations.
-- **Amazon CloudWatch:** Logging and monitoring.
+| AWS Service | Purpose |
+|---|---|
+| Amazon ECS | Container orchestration and microservices deployment |
+| AWS Fargate | Serverless compute option for ECS containers |
+| Amazon ECR | Docker image storage and management |
+| Application Load Balancer | HTTP/HTTPS traffic routing |
+| Amazon S3 | Source archive and generated report storage |
+| Amazon DynamoDB | Job and project metadata persistence |
+| Amazon Cognito | User authentication |
+| Amazon Bedrock | AI-powered explanations and recommendations |
+| Amazon CloudWatch | Logging and monitoring |
+
+AWS integrations require appropriate cloud resources, IAM permissions, and configuration. The architecture documentation also describes additional services and infrastructure considered for future development.
 
 ## Project Structure
 
 ```text
-CodeLens/
+CodeLens-v2/
 │
 ├── frontend/
 │   ├── src/
 │   ├── public/
 │   ├── Dockerfile
 │   ├── Dockerfile.prod
+│   ├── nginx/
 │   └── package.json
 │
 ├── services/
@@ -164,10 +169,10 @@ CodeLens/
 │   ├── ARCHITECTURE.md
 │   └── IMPLEMENTATION_PLAN.md
 │
-├── scripts/
 ├── docker-compose.yml
 ├── .env.example
 ├── .gitignore
+├── SERVICE_CATALOG.md
 └── README.md
 ```
 
@@ -190,38 +195,58 @@ git clone https://github.com/YOUR_USERNAME/CodeLens.git
 cd CodeLens
 ```
 
+Replace `YOUR_USERNAME` with your GitHub username.
+
 ### 2. Configure Environment Variables
 
 Create your local environment configuration using the example file.
 
-```bash
+For Windows CMD:
+
+```cmd
 copy .env.example .env
 ```
 
-The frontend supports a local demo authentication mode.
+For Linux/macOS:
 
-Example configuration:
+```bash
+cp .env.example .env
+```
+
+Example frontend configuration:
 
 ```env
 VITE_API_URL=http://localhost:8000
 VITE_REPORT_API_URL=http://localhost:8007
+
 VITE_AUTH_MODE=demo
+
 VITE_COGNITO_REGION=ap-south-1
 VITE_COGNITO_USER_POOL_ID=
 VITE_COGNITO_USER_POOL_CLIENT_ID=
 ```
 
+The frontend supports a local demo authentication mode.
+
 For Cognito authentication, configure the appropriate User Pool ID and App Client ID.
 
-Never commit credentials, access keys, secret keys, or private configuration files.
+Never commit credentials, AWS access keys, secret keys, or private configuration files.
 
-### 3. Configure Docker Compose
+### 3. Configure AWS Credentials
 
-Review `docker-compose.yml` before starting the stack.
+Some backend services integrate with AWS services such as S3, DynamoDB, and Bedrock.
 
-The supplied configuration contains an environment-specific Windows AWS credentials mount and AWS resource settings. Replace these with your own configuration or remove the cloud-dependent settings for a local-only setup.
+Configure your AWS credentials and profile if you want to use these integrations.
 
-For AWS-backed functionality, configure the required AWS resources, IAM permissions, and credentials.
+For example:
+
+```bash
+aws configure
+```
+
+Ensure that the required AWS resources exist and that the configured IAM identity has the necessary permissions.
+
+**Important:** Review `docker-compose.yml` before starting the application. The supplied configuration contains a machine-specific Windows AWS credentials mount. Replace it with your own credentials configuration or remove the cloud-dependent settings when adapting the application for local-only use.
 
 ### 4. Build and Run the Microservices
 
@@ -237,16 +262,22 @@ To run the services in detached mode:
 docker compose up -d --build
 ```
 
-Check the running containers:
+Check running containers:
 
 ```bash
 docker compose ps
 ```
 
-View logs:
+View application logs:
 
 ```bash
 docker compose logs -f
+```
+
+View logs for a specific service:
+
+```bash
+docker compose logs -f api-gateway
 ```
 
 Stop the application:
@@ -255,7 +286,22 @@ Stop the application:
 docker compose down
 ```
 
-### 5. Start the Frontend Separately (Optional)
+### 5. Access the Application
+
+Once the frontend and backend services have started:
+
+| Component | URL |
+|---|---|
+| React Frontend | http://localhost:5173 |
+| API Gateway | http://localhost:8000 |
+| API Gateway Swagger UI | http://localhost:8000/docs |
+| API Gateway Health | http://localhost:8000/health |
+| Job Management | http://localhost:8006 |
+| Report Service | http://localhost:8007 |
+
+The other backend services communicate through the internal Docker Compose network.
+
+### 6. Run the Frontend Separately (Optional)
 
 ```bash
 cd frontend
@@ -269,70 +315,62 @@ Open:
 http://localhost:5173
 ```
 
-The frontend requires the backend API Gateway to be available at the configured API URL.
+The frontend requires the API Gateway to be available at the configured API URL.
 
 ## API Endpoints
 
-The following are the main application and service endpoints.
+The API Gateway exposes the main application endpoints.
 
 ### API Gateway — Port 8000
 
-| Method | Endpoint                        | Description                             |
-| ------ | ------------------------------- | --------------------------------------- |
-| GET    | `/health`                       | Health check                            |
-| GET    | `/services`                     | Service information                     |
-| POST   | `/projects/analyze`             | Submit a ZIP-based project for analysis |
-| POST   | `/projects/analyze/github`      | Analyze a public GitHub repository      |
-| GET    | `/jobs`                         | Retrieve analysis jobs                  |
-| GET    | `/jobs/{job_id}`                | Retrieve job details                    |
-| GET    | `/reports/{report_id}/download` | Download a report                       |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Gateway health check |
+| GET | `/services` | Check backend service availability |
+| POST | `/projects/analyze` | Submit a ZIP-based project for analysis |
+| POST | `/projects/analyze/github` | Analyze a public GitHub repository |
+| GET | `/jobs` | Retrieve analysis jobs |
+| GET | `/jobs/{job_id}` | Retrieve job details |
+| GET | `/reports/{report_id}/download` | Download a generated report |
 
-### Other Microservices
+### Internal Microservice Endpoints
 
-| Service            | Endpoint          | Description                    |
-| ------------------ | ----------------- | ------------------------------ |
-| Ingestion          | `/github/archive` | GitHub source ingestion        |
-| Code Understanding | `/analyze`        | Python code structure analysis |
-| Analyzer           | `/analyze`        | Static code analysis           |
-| Test Runner        | `/run-tests`      | Test discovery and execution   |
-| AI Recommendation  | `/recommend`      | Generate recommendations       |
-| Job Management     | `/jobs`           | Job management operations      |
-| Report Service     | `/reports`        | Report generation              |
+| Service | Endpoint | Description |
+|---|---|---|
+| Ingestion | `/github/archive` | Retrieve and validate public GitHub repository archives |
+| Code Understanding | `/analyze` | Analyze Python project structure |
+| Analyzer | `/analyze` | Perform static code analysis |
+| Test Runner | `/run-tests` | Discover and execute tests |
+| AI Recommendation | `/recommend` | Generate recommendations |
+| Job Management | `/jobs` | Create and manage analysis jobs |
+| Report Service | `/reports` | Generate and retrieve reports |
 
-Each service also exposes a `/health` endpoint.
+Each backend service also exposes a `/health` endpoint.
 
-API documentation is available through FastAPI's Swagger UI when the corresponding service is running:
-
-```text
-http://localhost:8000/docs
-http://localhost:8001/docs
-http://localhost:8002/docs
-http://localhost:8003/docs
-http://localhost:8004/docs
-http://localhost:8005/docs
-http://localhost:8006/docs
-http://localhost:8007/docs
-```
+The internal service endpoints are accessible through the Docker network when running with Docker Compose.
 
 ## Project Health Score
 
 CodeLens calculates a transparent project health score between 0 and 100.
 
-The scoring mechanism uses severity-weighted deductions from static analysis findings.
+The scoring mechanism uses severity-weighted deductions from available analysis findings.
 
-| Severity      | Deduction per finding |
-| ------------- | --------------------: |
-| Critical      |                    20 |
-| High          |                    10 |
-| Medium        |                     5 |
-| Low           |                     1 |
-| Informational |                  0.25 |
+| Severity | Deduction per finding |
+|---|---:|
+| Critical | 20 |
+| High | 10 |
+| Medium | 5 |
+| Low | 1 |
+| Informational | 0.25 |
 
 The final score is bounded between 0 and 100.
 
 ```text
-Project Health Score = 100 - Total Severity-Weighted Deductions
+Project Health Score =
+100 - Total Severity-Weighted Deductions
 ```
+
+Test failures and errors can also contribute to the overall score.
 
 The score is an automated indicator based on available analysis evidence. Missing test or quality metrics are treated as unavailable rather than automatically classified as failures.
 
@@ -340,24 +378,34 @@ The score is an automated indicator based on available analysis evidence. Missin
 
 The repository includes six demonstration projects designed to exercise different analysis scenarios.
 
-| Demo Project         | Purpose                                |
-| -------------------- | -------------------------------------- |
-| Clean Project        | Baseline project with clean code       |
-| Code Quality Issues  | Demonstrates code quality findings     |
-| Security Findings    | Demonstrates security-related findings |
-| Test Failures        | Demonstrates failing test scenarios    |
-| Complexity Project   | Demonstrates code complexity analysis  |
-| Mixed Review Project | Combines multiple analysis scenarios   |
+| Demo Project | Purpose |
+|---|---|
+| Clean Project | Baseline project with clean code |
+| Code Quality Issues | Demonstrates code quality findings |
+| Security Findings | Demonstrates security-related findings |
+| Test Failures | Demonstrates failing test scenarios |
+| Complexity Project | Demonstrates code complexity analysis |
+| Mixed Review Project | Combines multiple analysis scenarios |
 
-Health checks can be performed using:
+### Health Checks
+
+Check whether the main services are responding:
 
 ```bash
 curl http://localhost:8000/health
-curl http://localhost:8003/health
+curl http://localhost:8006/health
 curl http://localhost:8007/health
 ```
 
+You can also check backend service availability through:
+
+```text
+http://localhost:8000/services
+```
+
 ## Security Considerations
+
+Security is an important consideration when analyzing user-submitted source code.
 
 - Uploaded source code must be treated as untrusted input.
 - Static analysis should not require executing uploaded source files.
@@ -366,12 +414,13 @@ curl http://localhost:8007/health
 - AWS resources should follow least-privilege IAM policies.
 - S3 buckets should retain Block Public Access settings.
 - Internal microservices should not be exposed directly to the public internet.
+- Uploaded archives should be validated to prevent unsafe file paths and malicious input.
 
-**Important:** The supplied Docker Compose configuration enables `CODELENS_ENABLE_UNSAFE_LOCAL_EXECUTION=true` for the Test Runner. This is intended only for trusted local demonstration projects. Do not use this setting with untrusted uploaded code or expose the service publicly. A hardened execution sandbox is required for production use.
+**Important Test Runner warning:** The supplied Docker Compose configuration enables `CODELENS_ENABLE_UNSAFE_LOCAL_EXECUTION=true`. This is intended only for trusted local demonstration projects. Do not use this configuration with untrusted uploaded code or expose the Test Runner publicly. A hardened execution sandbox with resource limits, filesystem restrictions, timeouts, and network restrictions is required for production use.
 
 ## Documentation
 
-Additional technical documentation is available in the `docs/` directory:
+Additional technical documentation is available in the `docs/` directory.
 
 - [System Architecture](docs/ARCHITECTURE.md)
 - [Implementation Plan](docs/IMPLEMENTATION_PLAN.md)
@@ -379,15 +428,25 @@ Additional technical documentation is available in the `docs/` directory:
 
 ## Deployment
 
-The project includes Docker-based deployment configurations and AWS task-definition files.
+CodeLens includes Docker-based deployment configurations and AWS task-definition files.
 
-The cloud deployment architecture uses containerized microservices with Amazon ECS and Fargate, Amazon ECR for image storage, and an Application Load Balancer for application traffic.
+The cloud deployment architecture uses:
 
-Supporting AWS integrations include S3, DynamoDB, Cognito, Bedrock, and CloudWatch.
+- Amazon ECS and Fargate for containerized microservices.
+- Amazon ECR for Docker image storage.
+- Application Load Balancer for application traffic.
+- Amazon S3 for project archives and generated reports.
+- Amazon DynamoDB for job metadata.
+- Amazon Cognito for authentication.
+- Amazon Bedrock for AI-powered recommendations.
+- Amazon CloudWatch for monitoring and logging.
 
-**Deployment status:** The AWS infrastructure used for the project demonstration has been decommissioned to avoid ongoing cloud charges. The repository contains the project source and deployment configuration; a live hosted instance is not currently available.
+The project was deployed and demonstrated using AWS cloud infrastructure.
+
+**Current deployment status:** The AWS infrastructure used for the project demonstration has been decommissioned to avoid ongoing cloud charges. The source code and deployment configuration remain available in this repository, but a live hosted instance is not currently available.
 
 
-\<p align="center">
-&#x20; \<strong>CodeLens — Making Code Reviews Smarter.\</strong>
-\</p>
+---
+
+### CodeLens — Making Code Reviews Smarter.
+
